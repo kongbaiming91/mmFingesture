@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pkl
+*.pkl.gz
+*.mat
+*.bin
+*.ckpt
+lightning_logs/
