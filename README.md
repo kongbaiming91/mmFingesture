@@ -4,19 +4,19 @@
 [![Classes](https://img.shields.io/badge/Gesture%20Classes-60-brightgreen)](#dataset-overview)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY--NC%204.0-orange)](LICENSE)
 
-Official public repository for the paper **"mmFingesture: A Large-Scale Millimeter-Wave Radar Dataset for Fine-Grained Gesture Recognition"** (*IEEE Transactions on Human-Machine Systems*, under revision).
+Official public repository for **"mmFingesture: A Large-Scale Millimeter-Wave Radar Dataset for Fine-Grained Gesture Recognition"** (*IEEE Transactions on Human-Machine Systems*, under revision).
 
 ---
 
-## Repository Contents
+## Repository Structure
 
-| Path | Description |
+| Folder / File | Description |
 | :--- | :--- |
-| [`docs/Data_Preprocessing_Pipeline.pdf`](docs/Data_Preprocessing_Pipeline.pdf) | Complete technical documentation of radar configuration, acquisition protocol, signal processing, 2D CA-CFAR segmentation, quality control, alignment, and real-data visualization (`Fig. 1`). |
-| [`docs/Data_Preprocessing_Pipeline.md`](docs/Data_Preprocessing_Pipeline.md) | Markdown source of the preprocessing pipeline documentation. |
-| [`videos/gesture_demo.mp4`](videos/gesture_demo.mp4) | Demonstration video of fine-grained gestures in the mmFingesture dataset. |
-| [`scripts/verify_sample_dataset.py`](scripts/verify_sample_dataset.py) | Standalone Python verification script to validate downloaded `.pkl.gz` sample files (shapes, dtypes, class coverage, NaN/Inf, duplicate check, and SHA-256). |
-| **[GitHub Release `sample-v1.0.0`](https://github.com/kongbaiming91/mmFingesture/releases/tag/sample-v1.0.0)** | **Preprocessed 5-subject public sample dataset** (`S01`–`S05`, **2,888 samples**, all **60/60 classes** covered per subject). |
+| [`Data acquisition and preprocessing/`](Data%20acquisition%20and%20preprocessing/) | Complete technical documentation ([`Data_Preprocessing_Pipeline.pdf`](Data%20acquisition%20and%20preprocessing/Data_Preprocessing_Pipeline.pdf)) detailing radar parameters, acquisition protocol, signal processing, 2D CA-CFAR segmentation, quality control, alignment, and real-data visualization. |
+| [`Real-world experiments/`](Real-world%20experiments/) | Real-world gesture demonstration video ([`gesture_demo.mp4`](Real-world%20experiments/gesture_demo.mp4)) and related experimental materials. |
+| [`Dataset and networks/dataset/`](Dataset%20and%20networks/dataset/) | 5-subject public sample dataset metadata, direct release links, and verification script ([`verify_sample_dataset.py`](Dataset%20and%20networks/dataset/verify_sample_dataset.py)). |
+| [`Dataset and networks/networks/`](Dataset%20and%20networks/networks/) | Clean PyTorch implementations of reproduced baseline networks (`RadarResNet`, `ResNetLSTM`, `CNN3DLSTM`, `CNNTCN`, `Res3DTENet`). |
+| **[GitHub Release `sample-v1.0.0`](https://github.com/kongbaiming91/mmFingesture/releases/tag/sample-v1.0.0)** | **Preprocessed 5-subject sample dataset** (`S01`–`S05`, **2,888 unique samples**, all **60/60 classes** covered per subject). |
 
 ---
 
@@ -65,21 +65,19 @@ print("ATM shape:", sample["features"]["atm"].shape)  # (128, 25) float32
 To verify all downloaded files automatically:
 
 ```bash
-python scripts/verify_sample_dataset.py --data-dir /path/to/downloaded_files
+python "Dataset and networks/dataset/verify_sample_dataset.py" --data-dir /path/to/downloaded_files
 ```
 
 ---
 
-## Full Release Plan
+## Release Plan
 
-- **Available Now:** Complete preprocessing documentation PDF, gesture demonstration video, verification scripts, and the 5-subject preprocessed sample dataset (`sample-v1.0.0`, 2,888 samples across all 60 classes).
-- **Upon Paper Acceptance:** The complete 35-participant mmFingesture dataset (60,000 samples) and the full ACDA-Net training/evaluation codebase will be publicly released in this repository.
+- **Available Now:** Data acquisition & preprocessing documentation PDF, real-world gesture demonstration video, 5-subject preprocessed sample dataset (`sample-v1.0.0`, 2,888 samples across all 60 classes), verification script, and reproduced baseline network architectures.
+- **Upon Paper Acceptance:** The complete 35-participant mmFingesture dataset (60,000 samples), the proposed ACDA-Net architecture, and full training/evaluation scripts will be publicly released in this repository.
 
 ---
 
 ## Citation
-
-If you find mmFingesture or ACDA-Net useful in your research, please cite:
 
 ```bibtex
 @article{han2026mmfingesture,

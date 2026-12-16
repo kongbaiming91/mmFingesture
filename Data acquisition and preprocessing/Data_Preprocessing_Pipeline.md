@@ -11,7 +11,7 @@
 
 To support immediate reproducibility and peer-review verification, this repository provides:
 - This technical documentation detailing the complete acquisition, signal processing, segmentation, quality-control, and alignment pipeline;
-- A gesture demonstration video (`videos/gesture_demo.mp4`);
+- A gesture demonstration video (`Real-world experiments/gesture_demo.mp4`);
 - A **5-subject preprocessed sample dataset** (`S01`–`S05`, covering all 60 gesture categories) hosted via GitHub Releases, together with verification scripts.
 
 The full 35-participant dataset (60,000 samples) and complete training codebase will be publicly released in this repository upon paper acceptance.
@@ -166,5 +166,5 @@ print("ATM shape:", s0["features"]["atm"].shape)  # (128, 25)
 For full integrity verification across all five downloaded files, run:
 
 ```bash
-python scripts/verify_sample_dataset.py --data-dir /path/to/downloaded_release
+python "Dataset and networks/dataset/verify_sample_dataset.py" --data-dir /path/to/downloaded_release
 ```
