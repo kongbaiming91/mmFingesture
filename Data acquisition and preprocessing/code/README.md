@@ -9,7 +9,7 @@ This folder provides the core MATLAB signal processing, 2D CA-CFAR segmentation,
 | [`ConfigureParameter_128.m`](ConfigureParameter_128.m) | Radar Hardware Setup | TI IWR-1443 (77 GHz, 3T4R TDM-MIMO), `ADCNum=256`, `ChirpNum=128`, `Slope=64.985 MHz/µs`, `prf=80 ms` (12.5 Hz) |
 | [`readDCA1000.m`](readDCA1000.m) | Binary Parsing & Integrity Check | Validates exact per-frame byte count (`256×128×3×4×2` `int16`), discards incomplete trailing frames, demultiplexes 3 TX channels |
 | [`fft_1D.m`](fft_1D.m) | Range-FFT | Fast-time DC mean subtraction + Taylor window (`nbar=5`, `-70 dB`) + 256-point FFT |
-| [`fft_2D.m`](fft_2D.m) | Clutter Suppression & Doppler-FFT | Vector Mean Cancellation (VMC) + first-order MTI (`[0.85, -0.85]`) + Kaiser window (`beta=8`) + centered 128-point FFT |
+| [`fft_2D.m`](fft_2D.m) | Doppler-FFT | Kaiser window (`beta=8`) + centered 128-point Doppler-FFT along the slow-time chirp axis |
 | [`incoherent_accumulation.m`](incoherent_accumulation.m) | Antenna Integration | Non-coherent summation across all 12 virtual channels (`sum(abs(RDM), 3) / sqrt(12)`) |
 | [`CFAR_2D.m`](CFAR_2D.m) | Noise Suppression | 2D CA-CFAR (`Tr=8, Td=4, Gr=4, Gd=2, P_fa=1e-6`) on integrated RDM for micro-Doppler extraction |
 | [`gen_steering_vec.m`](gen_steering_vec.m) & [`aoa_capon.m`](aoa_capon.m) | Capon (MVDR) AoA Estimation | 8-element virtual ULA, azimuth `−60°` to `+60°` at `1°` step (121 bins), diagonal loading `1e-6·I`, forward-backward averaging |

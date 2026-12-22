@@ -4,9 +4,9 @@ function segments = preprocess_single_session(binFilePath, outputDir, background
 %   Implements the complete mmFingesture preprocessing pipeline described in
 %   Data_Preprocessing_Pipeline.pdf:
 %     1) Raw DCA1000 binary parsing & incomplete-frame removal (readDCA1000)
-%     2) 1D Range-FFT (fft_1D), 2D Doppler-FFT with VMC+MTI (fft_2D),
+%     2) 1D Range-FFT (fft_1D), 2D Doppler-FFT (fft_2D),
 %        non-coherent channel integration (incoherent_accumulation),
-%        and optional empty-scene background subtraction
+%        and empty-scene background subtraction
 %     3) 2D CA-CFAR micro-Doppler extraction (CFAR_2D)
 %     4) Forward-backward Capon (MVDR) azimuth AoA estimation (-60:+1:+60 deg,
 %        first 25 range bins) to form per-frame RAM and continuous ATM
