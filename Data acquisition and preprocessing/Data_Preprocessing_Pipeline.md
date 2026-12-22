@@ -8,7 +8,7 @@
 
 ## 1. Overview & Quick 5-Point Acquisition/Preprocessing Summary
 
-**mmFingesture** is a large-scale 77 GHz millimeter-wave (mmWave) radar dataset for fine-grained gesture recognition. It contains **60,000 valid samples** across **60 fine-grained gesture categories** collected from **35 participants** (28 males, 7 females; 4:1 male-to-female ratio), strictly balanced at **1,000 valid samples per category**.
+**mmFingesture** is a large-scale 77 GHz millimeter-wave (mmWave) radar dataset for fine-grained gesture recognition. Starting from **63,000 raw acquisitions** (`3 rounds × 10 repetitions/round × 60 gesture categories × 35 participants`), three-stage invalid data removal retains **60,000 valid samples** across **60 fine-grained gesture categories** from **35 participants** (28 males, 7 females; 4:1 male-to-female ratio), averaging approximately **1,000 valid samples per category** and **1,714 valid samples per participant**.
 
 For direct verification of data acquisition and preprocessing procedures, Table 0 maps the five core protocol components to their exact specifications, sections, and reference scripts in this repository.
 
@@ -16,7 +16,7 @@ For direct verification of data acquisition and preprocessing procedures, Table 
 
 | Protocol Aspect | Exact Specification in mmFingesture | Section | Reference Code |
 | :--- | :--- | :---: | :--- |
-| **Number of Repeated Acquisitions** | **3 rounds × 10 repetitions/round × 60 categories × 35 participants = 63,000 raw samples** (1,050/category, brief static pauses between repetitions); after three-stage invalid data removal and random subsampling for category balancing, **60,000 balanced valid samples** (**1,000/category**, ~1,714/participant on average) are retained | [Section 3.1](#31-number-of-repeated-acquisitions) | [`preprocess_single_session.m`](code/preprocess_single_session.m) |
+| **Number of Repeated Acquisitions** | **3 rounds × 10 repetitions/round × 60 categories × 35 participants = 63,000 raw samples** (1,050/category, brief static pauses between repetitions); after three-stage invalid data removal, **60,000 valid samples** are retained in total (~1,000/category and ~1,714/participant on average) | [Section 3.1](#31-number-of-repeated-acquisitions) | [`preprocess_single_session.m`](code/preprocess_single_session.m) |
 | **Acquisition Duration** | Frame period **80 ms (12.5 Hz)**; **~2.0 s (~25 frames)** per single gesture; **20–25 s (250–310 frames)** per 10-repetition session; valid segmented clips span **16–39 frames (1.28–3.12 s)** | [Section 3.2](#32-acquisition-duration) | [`ConfigureParameter_128.m`](code/ConfigureParameter_128.m) |
 | **Data Segmentation** | Micro-Doppler-guided **zero-Doppler quiescent-interval detection** on 2D CA-CFAR micro-Doppler maps (`Tr=8, Td=4, Gr=4, Gd=2, P_fa=1e-6`), with **two-stage gap recovery** (midpoint search for gaps > 35 frames + relaxed scan when ≤ 9 boundaries) | [Section 5.1](#51-data-segmentation-micro-doppler-guided-quiescent-interval-algorithm) | [`CFAR_2D.m`](code/CFAR_2D.m), [`detectMicroDopplerIntervals.m`](code/detectMicroDopplerIntervals.m) |
 | **Invalid Data Removal** | **Three-stage QC:** (1) binary frame-size integrity check (`256×128×3×4×2` `int16`/frame), (2) automatic duration filtering (rejects ≤ 15 or ≥ 40 frames), (3) diagnostic visual inspection (`microDoppler_with_centers.png`) + tensor validation | [Section 5.2](#52-invalid-data-removal-three-stage-quality-control) | [`readDCA1000.m`](code/readDCA1000.m), [`preprocess_single_session.m`](code/preprocess_single_session.m) |
@@ -56,7 +56,7 @@ Data collection uses a Texas Instruments (TI) **IWR-1443** 77 GHz FMCW mmWave ra
 ### 2.2 Participant Demographics and Category Distribution
 
 - **Participants:** **35 healthy adult volunteers** (28 males and 7 females, a **4:1 male-to-female ratio**), introducing natural inter-subject variations in hand size, finger kinematics, and execution speed.
-- **Raw Collection & Balanced Valid Count:** Across the 35 participants, **3 rounds × 10 repetitions/round × 60 gesture categories × 35 participants = 63,000 raw samples** (1,050 raw samples/category; 1,800 raw samples/participant) are initially recorded. After three-stage invalid data removal and random subsampling for category balancing, every gesture category retains exactly **1,000 valid samples**, yielding **60,000 valid samples** in total (an average of approximately **1,714 valid samples per participant**).
+- **Raw Collection & Retained Valid Count:** Across the 35 participants, **3 rounds × 10 repetitions/round × 60 gesture categories × 35 participants = 63,000 raw samples** (1,050 raw samples/category; 1,800 raw samples/participant) are initially recorded. After three-stage invalid data removal (discarding approximately 3,000 corrupted or abnormal clips), **60,000 valid samples** are retained in total. Because invalid clips are removed based on per-clip signal quality, valid sample counts vary slightly across individual categories while remaining approximately balanced (**~1,000 valid samples per category** and **~1,714 valid samples per participant** on average).
 
 ### 2.3 Gesture Categories
 
@@ -80,7 +80,7 @@ All recordings were collected in a controlled indoor laboratory environment to m
 
 - For each of the 60 gesture categories, every participant completes **3 acquisition rounds**, performing **10 consecutive repetitions per round** separated by brief static hand pauses to produce clear inter-gesture boundaries.
 - In total, **3 rounds × 10 repetitions/round × 60 gesture categories × 35 participants = 63,000 raw samples** (1,050 raw samples per category, or 1,800 raw samples per participant) are initially collected.
-- After automated segmentation, three-stage invalid data removal (Section 5.2), and random subsampling for category balancing (removing surplus valid samples beyond 1,000 per category), exactly **1,000 valid samples** are retained per gesture category, yielding **60,000 balanced valid samples** in total (an average of approximately **1,714 valid samples per participant**).
+- After automated segmentation and three-stage invalid data removal (Section 5.2), **60,000 valid samples** are retained in total across the 60 gesture categories (approximately **1,000 valid samples per category** and **1,714 valid samples per participant** on average).
 
 ### 3.2 Acquisition Duration
 
@@ -127,7 +127,7 @@ Corrupted, incomplete, or mis-executed samples are removed through three sequent
 
 1. **Stage 1 — Binary Stream Integrity Check ([`readDCA1000.m`](code/readDCA1000.m)):** Each raw `.bin` file is verified against the exact per-frame `int16` count (`256 × 128 × 3 × 4 × 2 = 786,432` values/frame). Incomplete trailing frames caused by transmission packet loss are truncated, and empty or corrupted files are discarded.
 2. **Stage 2 — Duration-Based Sanity Filtering ([`preprocess_single_session.m`](code/preprocess_single_session.m)):** Segmented intervals with duration **≤ 15 frames (≤ 1.20 s)** (noise spikes or aborted motions) or **≥ 40 frames (≥ 3.20 s)** (missed pauses or merged repetitions) are automatically rejected. Only physically valid clips spanning **16–39 frames (1.28–3.12 s)** are kept.
-3. **Stage 3 — Visual Inspection, Tensor Validation, and Category Balancing:** A diagnostic micro-Doppler overview plot overlaid with detected boundary centerlines (`microDoppler_with_centers.png`) is exported for every recording session to visually discard heavily interfered or mis-executed gestures. During dataset packaging, automated checks (reproducible via [`verify_sample_dataset.py`](../Dataset%20and%20networks/dataset/verify_sample_dataset.py)) verify zero missing modalities, zero `NaN`/`Inf` values, zero duplicate hashes, and exact tensor shapes. Finally, for categories with more than 1,000 valid clips remaining after invalid data removal, random subsampling for category balancing retains exactly **1,000 valid samples per category** (**60,000 valid samples** in total).
+3. **Stage 3 — Visual Inspection and Automated Tensor Validation:** A diagnostic micro-Doppler overview plot overlaid with detected boundary centerlines (`microDoppler_with_centers.png`) is exported for every recording session to visually discard heavily interfered or mis-executed gestures. During dataset packaging, automated checks (reproducible via [`verify_sample_dataset.py`](../Dataset%20and%20networks/dataset/verify_sample_dataset.py)) verify zero missing modalities, zero `NaN`/`Inf` values, zero duplicate hashes, and exact tensor shapes. Across the 63,000 raw acquisitions, this three-stage quality control retains **60,000 valid samples** in total.
 
 ### 5.3 Data Alignment (Spatial, Cross-Modal, and Temporal Standardization)
 
