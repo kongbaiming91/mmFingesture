@@ -12,7 +12,7 @@ Official public repository for **"mmFingesture: A Large-Scale Millimeter-Wave Ra
 
 | Folder / File | Description |
 | :--- | :--- |
-| [`Data acquisition and preprocessing/`](Data%20acquisition%20and%20preprocessing/) | Complete technical documentation ([`Data_Preprocessing_Pipeline.pdf`](Data%20acquisition%20and%20preprocessing/Data_Preprocessing_Pipeline.pdf)) detailing radar parameters, acquisition protocol, signal processing, 2D CA-CFAR segmentation, quality control, alignment, and real-data visualization. |
+| [`Data acquisition and preprocessing/`](Data%20acquisition%20and%20preprocessing/) | Full technical documentation ([`README.md`](Data%20acquisition%20and%20preprocessing/README.md), [`Data_Preprocessing_Pipeline.pdf`](Data%20acquisition%20and%20preprocessing/Data_Preprocessing_Pipeline.pdf)) and core MATLAB preprocessing scripts ([`code/`](Data%20acquisition%20and%20preprocessing/code/)) covering radar configuration, acquisition protocol, signal processing, 2D CA-CFAR segmentation, three-stage invalid data removal, and alignment. |
 | [`Real-world experiments/`](Real-world%20experiments/) | Real-world gesture demonstration video ([`gesture_demo.mp4`](Real-world%20experiments/gesture_demo.mp4)) and related experimental materials. |
 | [`Dataset and networks/dataset/`](Dataset%20and%20networks/dataset/) | 5-subject public sample dataset metadata, direct release links, and verification script ([`verify_sample_dataset.py`](Dataset%20and%20networks/dataset/verify_sample_dataset.py)). |
 | [`Dataset and networks/networks/`](Dataset%20and%20networks/networks/) | Clean PyTorch implementations of reproduced baseline networks (`RadarResNet`, `ResNetLSTM`, `CNN3DLSTM`, `CNNTCN`, `Res3DTENet`). |
@@ -20,17 +20,33 @@ Official public repository for **"mmFingesture: A Large-Scale Millimeter-Wave Ra
 
 ---
 
+## Data Acquisition & Preprocessing Summary (5-Point Reference)
+
+| Aspect | Specification in mmFingesture | Documentation | Reference Code |
+| :--- | :--- | :---: | :--- |
+| **Number of Repeated Acquisitions** | **10 consecutive repetitions** per recording session (separated by brief static pauses); repeated across sessions and **35 participants** until exactly **1,000 valid samples/class** (**60,000 total**) are retained | [Section 3.1](Data%20acquisition%20and%20preprocessing/README.md#31-number-of-repeated-acquisitions) | [`preprocess_single_session.m`](Data%20acquisition%20and%20preprocessing/code/preprocess_single_session.m) |
+| **Acquisition Duration** | Frame period **80 ms (12.5 Hz)**; **~2.0 s (~25 frames)** per gesture; **20–25 s (250–310 frames)** per 10-repetition session; valid segmented clips span **16–39 frames (1.28–3.12 s)** | [Section 3.2](Data%20acquisition%20and%20preprocessing/README.md#32-acquisition-duration) | [`ConfigureParameter_128.m`](Data%20acquisition%20and%20preprocessing/code/ConfigureParameter_128.m) |
+| **Data Segmentation** | Micro-Doppler-guided **zero-Doppler quiescent-interval detection** on 2D CA-CFAR maps (`Tr=8, Td=4, Gr=4, Gd=2, P_fa=1e-6`), with **two-stage gap recovery** (midpoint search for gaps > 35 frames + relaxed scan when ≤ 9 boundaries) | [Section 5.1](Data%20acquisition%20and%20preprocessing/README.md#51-data-segmentation-micro-doppler-guided-quiescent-interval-algorithm) | [`CFAR_2D.m`](Data%20acquisition%20and%20preprocessing/code/CFAR_2D.m), [`detectMicroDopplerIntervals.m`](Data%20acquisition%20and%20preprocessing/code/detectMicroDopplerIntervals.m) |
+| **Invalid Data Removal** | **Three-stage QC:** (1) binary frame-size integrity check (`256×128×3×4×2` `int16`/frame), (2) automatic duration filtering (rejects ≤ 15 or ≥ 40 frames), (3) diagnostic visual inspection + automated tensor validation | [Section 5.2](Data%20acquisition%20and%20preprocessing/README.md#52-invalid-data-removal-three-stage-quality-control) | [`readDCA1000.m`](Data%20acquisition%20and%20preprocessing/code/readDCA1000.m), [`preprocess_single_session.m`](Data%20acquisition%20and%20preprocessing/code/preprocess_single_session.m) |
+| **Data Alignment** | Spatial ROI (**25 range bins**, 0–1.13 m; **−60° to +60°**, 121 bins symmetrically zero-padded `+3/+4` to **128**); synchronous RAM/ATM slicing; temporal alignment to **T = 25 frames** (tail zero-padding / truncation); dB scale preserved | [Section 5.3](Data%20acquisition%20and%20preprocessing/README.md#53-data-alignment-spatial-cross-modal-and-temporal-standardization) | [`preprocess_single_session.m`](Data%20acquisition%20and%20preprocessing/code/preprocess_single_session.m) |
+
+![End-to-End Preprocessing Pipeline on Real Radar Data](Data%20acquisition%20and%20preprocessing/assets/preprocessing_pipeline_illustration.png)
+
+*End-to-end illustration of micro-Doppler-guided quiescent-interval segmentation, invalid-clip rejection, Capon ATM slicing, and RAT/ATM alignment on a real 10-repetition recording (CSL gesture "W", 250 frames = 20.0 s). Full details are provided in [`Data_Preprocessing_Pipeline.pdf`](Data%20acquisition%20and%20preprocessing/Data_Preprocessing_Pipeline.pdf).*
+
+---
+
 ## Dataset Overview
 
-- **Radar Platform:** TI IWR-1443 (77 GHz FMCW, 3 TX / 4 RX TDM-MIMO) + DCA1000 capture card
-- **Full Dataset Scale:** **60,000 valid samples** across **60 fine-grained gesture classes** (1,000 samples/class) from **35 participants**
+- **Radar Platform:** TI IWR-1443 (77 GHz FMCW, 3 TX / 4 RX TDM-MIMO, 8-element virtual azimuth ULA) + DCA1000 capture card
+- **Full Dataset Scale:** **60,000 valid samples** across **60 fine-grained gesture classes** (strictly balanced at 1,000 samples/class) from **35 participants** (28 males, 7 females; 4:1 male-to-female ratio)
 - **Gesture Taxonomy (60 Classes):**
   - **Numeric & Symbolic (20):** Numbers 0–9, Finger Heart, Thumbs Up, OK, Stop, Come Here, Fist Bump, Pinky Promise, Talking, Rock, Call
   - **Chinese Sign Language (CSL) Alphabet (30):** Letters A–Z, Pinyin ZH, CH, SH, NG
   - **Single-Finger Micro-Operations (10):** Tap, Double Tap, Roll (CW, CCW), Directional Swipes (Up, Down, Left, Right), Poke, Knock
-- **Standardized Dual-Modality Representations:**
-  - **Range-Angle-Time (RAT) Cube (`ram`):** `float32`, shape `(25, 25, 128)` — `(Time, Range, Angle)`
-  - **Angle-Time Map (ATM) (`atm`):** `float32`, shape `(128, 25)` — `(Angle, Time)`
+- **Standardized Dual-Modality Representations (Logarithmic dB Power Scale):**
+  - **Range-Angle-Time (RAT) Cube (`"ram"`):** Denoted as `25 × 128 × 25` (`Range × Angle × Time`) in the paper; stored as `float32` tensor with shape `(25, 25, 128)` — `(Time, Range, Angle)`
+  - **Angle-Time Map (ATM) (`"atm"`):** Denoted as `128 × 25` (`Angle × Time`); stored as `float32` tensor with shape `(128, 25)` — `(Angle, Time)`
 
 ---
 
@@ -72,7 +88,7 @@ python "Dataset and networks/dataset/verify_sample_dataset.py" --data-dir /path/
 
 ## Release Plan
 
-- **Available Now:** Data acquisition & preprocessing documentation PDF, real-world gesture demonstration video, 5-subject preprocessed sample dataset (`sample-v1.0.0`, 2,888 samples across all 60 classes), verification script, and reproduced baseline network architectures.
+- **Available Now:** Data acquisition & preprocessing documentation (Markdown + PDF), core MATLAB preprocessing reference scripts (`code/`), real-world gesture demonstration video, 5-subject preprocessed sample dataset (`sample-v1.0.0`, 2,888 samples across all 60 classes), verification script, and reproduced baseline network architectures.
 - **Upon Paper Acceptance:** The complete 35-participant mmFingesture dataset (60,000 samples), the proposed ACDA-Net architecture, and full training/evaluation scripts will be publicly released in this repository.
 
 ---
