@@ -25,7 +25,7 @@ For direct verification of data acquisition and preprocessing procedures, Table 
 To support immediate peer-review verification, this repository provides:
 - This technical document (Markdown + PDF) and core MATLAB preprocessing scripts ([`code/`](code/));
 - Real-world demonstration recordings ([`Real-world experiments/`](../Real-world%20experiments/): [`fine_grained_current_work_demo.mp4`](../Real-world%20experiments/fine_grained_current_work_demo.mp4) for Current Work and [`few_shot_next_step_demo.mp4`](../Real-world%20experiments/few_shot_next_step_demo.mp4) for Next-Step Work);
-- A **5-subject preprocessed sample dataset** (`S01`–`S05`, **2,888 unique samples**, all **60/60 classes** per subject) under GitHub Releases (`sample-v1.0.0`), with automated verification scripts ([`verify_sample_dataset.py`](../Dataset%20and%20networks/dataset/verify_sample_dataset.py)).
+- A **5-subject preprocessed sample dataset** (`S01`–`S05`, **2,888 unique samples**, all **60/60 categories** per subject) under GitHub Releases (`sample-v1.0.0`), with automated verification scripts ([`verify_sample_dataset.py`](../Dataset%20and%20networks/dataset/verify_sample_dataset.py)).
 
 The complete 35-participant dataset (60,000 samples) and full training codebase will be publicly released upon paper acceptance.
 
@@ -53,16 +53,16 @@ Data collection uses a Texas Instruments (TI) **IWR-1443** 77 GHz FMCW mmWave ra
 | Chirp Loops per Frame (N_c) | 128 |
 | Frame Period (T_f) | 80 ms (Frame Rate: 12.5 Hz) |
 
-### 2.2 Participant Demographics and Class Distribution
+### 2.2 Participant Demographics and Category Distribution
 
 - **Participants:** **35 healthy adult volunteers** (28 males and 7 females, a **4:1 male-to-female ratio**), introducing natural inter-subject variations in hand size, finger kinematics, and execution speed.
-- **Raw Collection & Balanced Valid Count:** Across the 35 participants, **3 rounds × 10 repetitions/round × 60 gesture categories × 35 participants = 63,000 raw samples** (1,050 raw samples/category; 1,800 raw samples/participant) are initially recorded. After three-stage quality filtering and class balancing, every gesture class retains exactly **1,000 valid samples**, yielding **60,000 valid samples** in total (an average of approximately **1,714 valid samples per participant**).
+- **Raw Collection & Balanced Valid Count:** Across the 35 participants, **3 rounds × 10 repetitions/round × 60 gesture categories × 35 participants = 63,000 raw samples** (1,050 raw samples/category; 1,800 raw samples/participant) are initially recorded. After three-stage quality filtering and category balancing, every gesture category retains exactly **1,000 valid samples**, yielding **60,000 valid samples** in total (an average of approximately **1,714 valid samples per participant**).
 
 ### 2.3 Gesture Categories
 
-The 60 fine-grained gesture classes are organized into three semantic series (Table 2).
+The 60 fine-grained gesture categories are organized into three semantic series (Table 2).
 
-**Table 2. Gesture Categories in mmFingesture (60 Classes Total)**
+**Table 2. Gesture Categories in mmFingesture (60 Categories Total)**
 
 | Series | Count | Specific Gestures |
 | :--- | :---: | :--- |
@@ -80,7 +80,7 @@ All recordings were collected in a controlled indoor laboratory environment to m
 
 - For each of the 60 gesture categories, every participant completes **3 acquisition rounds**, performing **10 consecutive repetitions per round** separated by brief static hand pauses to produce clear inter-gesture boundaries.
 - In total, **3 rounds × 10 repetitions/round × 60 gesture categories × 35 participants = 63,000 raw samples** (1,050 raw samples per category, or 1,800 raw samples per participant) are initially collected.
-- After automated segmentation, three-stage quality filtering (Section 5.2), and class balancing, exactly **1,000 valid samples** are retained per gesture category, yielding **60,000 balanced valid samples** in total (an average of approximately **1,714 valid samples per participant**).
+- After automated segmentation, three-stage quality filtering (Section 5.2), and category balancing, exactly **1,000 valid samples** are retained per gesture category, yielding **60,000 balanced valid samples** in total (an average of approximately **1,714 valid samples per participant**).
 
 ### 3.2 Acquisition Duration
 
@@ -152,13 +152,13 @@ Corrupted, incomplete, or mis-executed samples are removed through three sequent
 
 ## 6. Sample Dataset Format (5-Subject Public Release: `sample-v1.0.0`)
 
-The 5-subject preprocessed preview dataset (`S01`–`S05`, **2,888 unique samples** covering all **60/60 gesture classes** per subject) is publicly hosted under **GitHub Releases**:
+The 5-subject preprocessed preview dataset (`S01`–`S05`, **2,888 unique samples** covering all **60/60 gesture categories** per subject) is publicly hosted under **GitHub Releases**:
 
 - **Release URL:** https://github.com/kongbaiming91/mmFingesture/releases/tag/sample-v1.0.0
 
 **Table 4. Public 5-Subject Sample Release Summary (`sample-v1.0.0`)**
 
-| File | Size (MB) | Samples | Classes | SHA-256 |
+| File | Size (MB) | Samples | Categories | SHA-256 |
 | :--- | :---: | :---: | :---: | :--- |
 | `mmFingesture_S01.pkl.gz` | 88.59 | 591 | 60/60 | `4957e56419a72d856b4e0f81c32380965338063d6e38415d62abb78e942ea155` |
 | `mmFingesture_S02.pkl.gz` | 85.93 | 567 | 60/60 | `c0c81f5dc1c10f1b980fd19332e7eec7f171b08d961d24223ef63766f8126288` |

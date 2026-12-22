@@ -1,10 +1,10 @@
 # Dataset (5-Subject Public Sample Release)
 
-The preprocessed 5-subject sample dataset (`S01`–`S05`, **2,888 unique samples**, all **60/60 gesture classes** covered per subject) is hosted under GitHub Releases:
+The preprocessed 5-subject sample dataset (`S01`–`S05`, **2,888 unique samples**, all **60/60 gesture categories** covered per subject) is hosted under GitHub Releases:
 
 - **Release Page:** https://github.com/kongbaiming91/mmFingesture/releases/tag/sample-v1.0.0
 
-| File | Size (MB) | Samples | Classes | SHA-256 |
+| File | Size (MB) | Samples | Categories | SHA-256 |
 | :--- | :---: | :---: | :---: | :--- |
 | [`mmFingesture_S01.pkl.gz`](https://github.com/kongbaiming91/mmFingesture/releases/download/sample-v1.0.0/mmFingesture_S01.pkl.gz) | 88.59 | 591 | 60/60 | `4957e56419a72d856b4e0f81c32380965338063d6e38415d62abb78e942ea155` |
 | [`mmFingesture_S02.pkl.gz`](https://github.com/kongbaiming91/mmFingesture/releases/download/sample-v1.0.0/mmFingesture_S02.pkl.gz) | 85.93 | 567 | 60/60 | `c0c81f5dc1c10f1b980fd19332e7eec7f171b08d961d24223ef63766f8126288` |

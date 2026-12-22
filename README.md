@@ -1,7 +1,7 @@
 # mmFingesture: A Large-Scale Millimeter-Wave Radar Dataset for Fine-Grained Gesture Recognition
 
 [![Release](https://img.shields.io/badge/Release-sample--v1.0.0-blue)](https://github.com/kongbaiming91/mmFingesture/releases/tag/sample-v1.0.0)
-[![Classes](https://img.shields.io/badge/Gesture%20Classes-60-brightgreen)](#dataset-overview)
+[![Categories](https://img.shields.io/badge/Gesture%20Categories-60-brightgreen)](#dataset-overview)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20CC%20BY--NC%204.0-orange)](LICENSE)
 
 Official public repository for **"mmFingesture: A Large-Scale Millimeter-Wave Radar Dataset for Fine-Grained Gesture Recognition"** (*IEEE Transactions on Human-Machine Systems*, under revision).
@@ -16,7 +16,7 @@ Official public repository for **"mmFingesture: A Large-Scale Millimeter-Wave Ra
 | [`Real-world experiments/`](Real-world%20experiments/) | English-subtitled real-world demonstration videos: **Demo (Current Work)** ([`fine_grained_current_work_demo.mp4`](Real-world%20experiments/fine_grained_current_work_demo.mp4), fine-grained `OK`/`W`/`H` recognition) and **Demo (Next-Step Work)** ([`few_shot_next_step_demo.mp4`](Real-world%20experiments/few_shot_next_step_demo.mp4), 5-way/5-shot few-shot extension). |
 | [`Dataset and networks/dataset/`](Dataset%20and%20networks/dataset/) | 5-subject public sample dataset metadata, direct release links, and verification script ([`verify_sample_dataset.py`](Dataset%20and%20networks/dataset/verify_sample_dataset.py)). |
 | [`Dataset and networks/networks/`](Dataset%20and%20networks/networks/) | Clean PyTorch implementations of reproduced baseline networks (`RadarResNet`, `ResNetLSTM`, `CNN3DLSTM`, `CNNTCN`, `Res3DTENet`). |
-| **[GitHub Release `sample-v1.0.0`](https://github.com/kongbaiming91/mmFingesture/releases/tag/sample-v1.0.0)** | **Preprocessed 5-subject sample dataset** (`S01`–`S05`, **2,888 unique samples**, all **60/60 classes** covered per subject). |
+| **[GitHub Release `sample-v1.0.0`](https://github.com/kongbaiming91/mmFingesture/releases/tag/sample-v1.0.0)** | **Preprocessed 5-subject sample dataset** (`S01`–`S05`, **2,888 unique samples**, all **60/60 categories** covered per subject). |
 
 ---
 
@@ -39,8 +39,8 @@ Official public repository for **"mmFingesture: A Large-Scale Millimeter-Wave Ra
 ## Dataset Overview
 
 - **Radar Platform:** TI IWR-1443 (77 GHz FMCW, 3 TX / 4 RX TDM-MIMO, 8-element virtual azimuth ULA) + DCA1000 capture card
-- **Full Dataset Scale:** **63,000 raw acquisitions** (`3 rounds × 10 repetitions/round × 60 classes × 35 participants`) filtered via three-stage quality control to **60,000 valid samples** across **60 fine-grained gesture classes** (strictly balanced at 1,000 valid samples/class) from **35 participants** (28 males, 7 females; 4:1 male-to-female ratio; ~1,714 valid samples/participant on average)
-- **Gesture Taxonomy (60 Classes):**
+- **Full Dataset Scale:** **63,000 raw acquisitions** (`3 rounds × 10 repetitions/round × 60 categories × 35 participants`) filtered via three-stage quality control to **60,000 valid samples** across **60 fine-grained gesture categories** (strictly balanced at 1,000 valid samples/category) from **35 participants** (28 males, 7 females; 4:1 male-to-female ratio; ~1,714 valid samples/participant on average)
+- **Gesture Taxonomy (60 Categories):**
   - **Numeric & Symbolic (20):** Numbers 0–9, Finger Heart, Thumbs Up, OK, Stop, Come Here, Fist Bump, Pinky Promise, Talking, Rock, Call
   - **Chinese Sign Language (CSL) Alphabet (30):** Letters A–Z, Pinyin ZH, CH, SH, NG
   - **Single-Finger Micro-Operations (10):** Tap, Double Tap, Roll (CW, CCW), Directional Swipes (Up, Down, Left, Right), Poke, Knock
@@ -52,9 +52,9 @@ Official public repository for **"mmFingesture: A Large-Scale Millimeter-Wave Ra
 
 ## Public 5-Subject Sample Dataset (`sample-v1.0.0`)
 
-To enable immediate verification during peer review, we publicly release the preprocessed RAT + ATM dataset for **5 anonymized subjects (`S01`–`S05`)** under [Releases (`sample-v1.0.0`)](https://github.com/kongbaiming91/mmFingesture/releases/tag/sample-v1.0.0). Every subject covers all **60/60 gesture classes**, with **2,888 unique samples** in total (zero duplicate hashes, zero `NaN`/`Inf` values, and zero local paths).
+To enable immediate verification during peer review, we publicly release the preprocessed RAT + ATM dataset for **5 anonymized subjects (`S01`–`S05`)** under [Releases (`sample-v1.0.0`)](https://github.com/kongbaiming91/mmFingesture/releases/tag/sample-v1.0.0). Every subject covers all **60/60 gesture categories**, with **2,888 unique samples** in total (zero duplicate hashes, zero `NaN`/`Inf` values, and zero local paths).
 
-| File | Size (MB) | Samples | Classes | SHA-256 |
+| File | Size (MB) | Samples | Categories | SHA-256 |
 | :--- | :---: | :---: | :---: | :--- |
 | [`mmFingesture_S01.pkl.gz`](https://github.com/kongbaiming91/mmFingesture/releases/download/sample-v1.0.0/mmFingesture_S01.pkl.gz) | 88.59 | 591 | 60/60 | `4957e56419a72d856b4e0f81c32380965338063d6e38415d62abb78e942ea155` |
 | [`mmFingesture_S02.pkl.gz`](https://github.com/kongbaiming91/mmFingesture/releases/download/sample-v1.0.0/mmFingesture_S02.pkl.gz) | 85.93 | 567 | 60/60 | `c0c81f5dc1c10f1b980fd19332e7eec7f171b08d961d24223ef63766f8126288` |
@@ -88,7 +88,7 @@ python "Dataset and networks/dataset/verify_sample_dataset.py" --data-dir /path/
 
 ## Release Plan
 
-- **Available Now:** Data acquisition & preprocessing documentation (Markdown + PDF), core MATLAB preprocessing reference scripts (`code/`), English-subtitled real-world demonstration videos (Current Work & Next-Step Work), 5-subject preprocessed sample dataset (`sample-v1.0.0`, 2,888 samples across all 60 classes), verification script, and reproduced baseline network architectures.
+- **Available Now:** Data acquisition & preprocessing documentation (Markdown + PDF), core MATLAB preprocessing reference scripts (`code/`), English-subtitled real-world demonstration videos (Current Work & Next-Step Work), 5-subject preprocessed sample dataset (`sample-v1.0.0`, 2,888 samples across all 60 categories), verification script, and reproduced baseline network architectures.
 - **Upon Paper Acceptance:** The complete 35-participant mmFingesture dataset (60,000 samples), the proposed ACDA-Net architecture, and full training/evaluation scripts will be publicly released in this repository.
 
 ---
