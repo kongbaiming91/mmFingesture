@@ -16,7 +16,7 @@ For direct verification of data acquisition and preprocessing procedures, Table 
 
 | Protocol Aspect | Exact Specification in mmFingesture | Section | Reference Code |
 | :--- | :--- | :---: | :--- |
-| **Number of Repeated Acquisitions** | **10 consecutive repetitions** per continuous recording session (separated by brief static pauses); repeated across sessions and **35 participants** until exactly **1,000 valid samples/class** (**60,000 total**) are retained | [Section 3.1](#31-number-of-repeated-acquisitions) | [`preprocess_single_session.m`](code/preprocess_single_session.m) |
+| **Number of Repeated Acquisitions** | **3 rounds × 10 repetitions/round × 60 categories × 35 participants = 63,000 raw samples** (1,050/category, brief static pauses between repetitions); after three-stage quality filtering, **60,000 balanced valid samples** (**1,000/category**, ~1,714/participant on average) are retained | [Section 3.1](#31-number-of-repeated-acquisitions) | [`preprocess_single_session.m`](code/preprocess_single_session.m) |
 | **Acquisition Duration** | Frame period **80 ms (12.5 Hz)**; **~2.0 s (~25 frames)** per single gesture; **20–25 s (250–310 frames)** per 10-repetition session; valid segmented clips span **16–39 frames (1.28–3.12 s)** | [Section 3.2](#32-acquisition-duration) | [`ConfigureParameter_128.m`](code/ConfigureParameter_128.m) |
 | **Data Segmentation** | Micro-Doppler-guided **zero-Doppler quiescent-interval detection** on 2D CA-CFAR micro-Doppler maps (`Tr=8, Td=4, Gr=4, Gd=2, P_fa=1e-6`), with **two-stage gap recovery** (midpoint search for gaps > 35 frames + relaxed scan when ≤ 9 boundaries) | [Section 5.1](#51-data-segmentation-micro-doppler-guided-quiescent-interval-algorithm) | [`CFAR_2D.m`](code/CFAR_2D.m), [`detectMicroDopplerIntervals.m`](code/detectMicroDopplerIntervals.m) |
 | **Invalid Data Removal** | **Three-stage QC:** (1) binary frame-size integrity check (`256×128×3×4×2` `int16`/frame), (2) automatic duration filtering (rejects ≤ 15 or ≥ 40 frames), (3) diagnostic visual inspection (`microDoppler_with_centers.png`) + tensor validation | [Section 5.2](#52-invalid-data-removal-three-stage-quality-control) | [`readDCA1000.m`](code/readDCA1000.m), [`preprocess_single_session.m`](code/preprocess_single_session.m) |
@@ -56,7 +56,7 @@ Data collection uses a Texas Instruments (TI) **IWR-1443** 77 GHz FMCW mmWave ra
 ### 2.2 Participant Demographics and Class Distribution
 
 - **Participants:** **35 healthy adult volunteers** (28 males and 7 females, a **4:1 male-to-female ratio**), introducing natural inter-subject variations in hand size, finger kinematics, and execution speed.
-- **Class Balance:** Every gesture class contains **1,000 valid samples** after quality filtering, yielding **60,000 valid samples** in total across the 60 classes.
+- **Raw Collection & Balanced Valid Count:** Across the 35 participants, **3 rounds × 10 repetitions/round × 60 gesture categories × 35 participants = 63,000 raw samples** (1,050 raw samples/category; 1,800 raw samples/participant) are initially recorded. After three-stage quality filtering and class balancing, every gesture class retains exactly **1,000 valid samples**, yielding **60,000 valid samples** in total (an average of approximately **1,714 valid samples per participant**).
 
 ### 2.3 Gesture Categories
 
@@ -78,8 +78,9 @@ All recordings were collected in a controlled indoor laboratory environment to m
 
 ### 3.1 Number of Repeated Acquisitions
 
-- In each continuous recording session, a participant performs **10 consecutive repetitions** of the target gesture, separated by brief static hand pauses to produce clear inter-gesture boundaries.
-- Participants complete multiple recording sessions across the 60 gesture categories. After automated segmentation and three-stage quality filtering (Section 5.2), exactly **1,000 valid samples** are retained per gesture category (**60,000 valid samples** across 35 participants).
+- For each of the 60 gesture categories, every participant completes **3 acquisition rounds**, performing **10 consecutive repetitions per round** separated by brief static hand pauses to produce clear inter-gesture boundaries.
+- In total, **3 rounds × 10 repetitions/round × 60 gesture categories × 35 participants = 63,000 raw samples** (1,050 raw samples per category, or 1,800 raw samples per participant) are initially collected.
+- After automated segmentation, three-stage quality filtering (Section 5.2), and class balancing, exactly **1,000 valid samples** are retained per gesture category, yielding **60,000 balanced valid samples** in total (an average of approximately **1,714 valid samples per participant**).
 
 ### 3.2 Acquisition Duration
 
