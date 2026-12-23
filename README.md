@@ -13,6 +13,7 @@ Official public repository for **"mmFingesture: A Large-Scale Millimeter-Wave Ra
 | Folder / File | Description |
 | :--- | :--- |
 | [`Data acquisition and preprocessing/`](Data%20acquisition%20and%20preprocessing/) | Full technical documentation ([`README.md`](Data%20acquisition%20and%20preprocessing/README.md), [`Data_Preprocessing_Pipeline.pdf`](Data%20acquisition%20and%20preprocessing/Data_Preprocessing_Pipeline.pdf)) and core MATLAB preprocessing scripts ([`code/`](Data%20acquisition%20and%20preprocessing/code/)) covering radar configuration, acquisition protocol, signal processing, 2D CA-CFAR segmentation, three-stage invalid data removal, and alignment. |
+| [`Sample distribution/`](Sample%20distribution/) | Exact dataset sample distribution across participants (35 volunteers, 28M/7F, 63,000 raw → 60,000 valid), all 60 gesture categories across 3 series, and evaluation splits ([`README.md`](Sample%20distribution/README.md), [`Sample_Distribution.pdf`](Sample%20distribution/Sample_Distribution.pdf)). |
 | [`Real-world experiments/`](Real-world%20experiments/) | English-subtitled real-world demonstration videos: **Demo (Current Work)** ([`fine_grained_current_work_demo.mp4`](Real-world%20experiments/fine_grained_current_work_demo.mp4), fine-grained `OK`/`W`/`H` recognition) and **Demo (Next-Step Work)** ([`few_shot_next_step_demo.mp4`](Real-world%20experiments/few_shot_next_step_demo.mp4), 5-way/5-shot few-shot extension). |
 | [`Dataset and networks/dataset/`](Dataset%20and%20networks/dataset/) | 5-subject public sample dataset metadata, direct release links, and verification script ([`verify_sample_dataset.py`](Dataset%20and%20networks/dataset/verify_sample_dataset.py)). |
 | [`Dataset and networks/networks/`](Dataset%20and%20networks/networks/) | Clean PyTorch implementations of reproduced baseline networks (`RadarResNet`, `ResNetLSTM`, `CNN3DLSTM`, `CNNTCN`, `Res3DTENet`). |
@@ -88,7 +89,7 @@ python "Dataset and networks/dataset/verify_sample_dataset.py" --data-dir /path/
 
 ## Release Plan
 
-- **Available Now:** Data acquisition & preprocessing documentation (Markdown + PDF), core MATLAB preprocessing reference scripts (`code/`), English-subtitled real-world demonstration videos (Current Work & Next-Step Work), 5-subject preprocessed sample dataset (`sample-v1.0.0`, 2,888 samples across all 60 categories), verification script, and reproduced baseline network architectures.
+- **Available Now:** Data acquisition & preprocessing documentation (Markdown + PDF), sample distribution documentation (`Sample distribution/`, Markdown + PDF), core MATLAB preprocessing reference scripts (`code/`), English-subtitled real-world demonstration videos (Current Work & Next-Step Work), 5-subject preprocessed sample dataset (`sample-v1.0.0`, 2,888 samples across all 60 categories), verification script, and reproduced baseline network architectures.
 - **Upon Paper Acceptance:** The complete 35-participant mmFingesture dataset (60,000 samples), the proposed ACDA-Net architecture, and full training/evaluation scripts will be publicly released in this repository.
 
 ---
